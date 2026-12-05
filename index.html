@@ -84,6 +84,7 @@
   footer{padding:26px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--body)}
   .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .foot a:hover{color:var(--ink)}
+  .em:empty::before{content:"admin [at] versaluna [dot] com"}
 
   .js .rv{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .js .rv.in{opacity:1;transform:none}
@@ -138,7 +139,7 @@
       <h1 class="rv">Versaluna <br class="mbr">Creative Group</h1>
       <p class="slogan rv">Technology made with intention.</p>
       <div class="actions rv">
-        <a class="btn" href="mailto:admin@versaluna.com?subject=Hello%20Versaluna">Get in touch</a>
+        <a class="btn" href="#top" data-contact>Get in touch</a>
         <a class="textlink" href="#gastabien">See GastaBien ↓</a>
       </div>
     </div>
@@ -178,13 +179,24 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 Versaluna Creative Group LLC</span>
-    <a href="mailto:admin@versaluna.com?subject=Hello%20Versaluna">admin@versaluna.com</a>
+    <a class="em" data-contact data-u="nimda" data-d="moc.anulasrev"></a>
   </div>
 </footer>
 
 <script>
 (function(){
   document.documentElement.classList.add('js');
+
+  /* Contact address is assembled at runtime so it never appears in the HTML */
+  function wireContact(){
+    var src=document.querySelector('[data-u][data-d]'); if(!src)return;
+    var rev=function(x){return x.split('').reverse().join('');};
+    var addr=rev(src.getAttribute('data-u'))+String.fromCharCode(64)+rev(src.getAttribute('data-d'));
+    var href=rev('otliam')+':'+addr+'?subject=Hello%20Versaluna';
+    document.querySelectorAll('[data-contact]').forEach(function(a){a.setAttribute('href',href);});
+    src.textContent=addr;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireContact);else wireContact();
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){
