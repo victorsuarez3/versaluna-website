@@ -112,12 +112,12 @@
     <p>We may update this policy from time to time. When we do, we will change the date at the top of this page.</p>
 
     <h2>Contact</h2>
-    <p>Questions about this policy can be sent to <a class="em" data-subject="Privacy question"></a>.</p>
+    <p>Questions about this policy? <a class="em" data-subject="Privacy question">Get in touch</a>.</p>
   </main>
 </div>
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Versaluna Creative Group, LLC</span>
+    <span>© <span id="yr">2026</span> Versaluna Creative Group, LLC · Based in Florida, USA</span>
     <nav aria-label="Footer"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
 </footer>
@@ -129,9 +129,9 @@
     var addr=rev('nimda')+String.fromCharCode(64)+rev('moc.anulasrev');
     document.querySelectorAll('.em').forEach(function(a){
       a.setAttribute('href',rev('otliam')+':'+addr+'?subject='+encodeURIComponent(a.getAttribute('data-subject')||'Hello Versaluna'));
-      a.textContent=addr;
     });
   }
+  var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
 })();
 </script>
