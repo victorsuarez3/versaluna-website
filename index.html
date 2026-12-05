@@ -41,7 +41,9 @@
   #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 
   /* Hero */
-  .hero{text-align:center;padding:112px 0 88px}
+  .hero{position:relative;isolation:isolate;text-align:center;padding:112px 0 88px}
+  .hero > .wrap{position:relative;z-index:1}
+  #meteors{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 45%,transparent 100%)}
   .logo{position:relative;width:212px;height:212px;margin:0 auto 40px}
   .logo::before{content:"";position:absolute;inset:-6%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(139,92,246,.45),rgba(90,120,255,.14) 62%,transparent);filter:blur(16px)}
   .logo img{width:100%;height:100%;display:block;animation:float 8s ease-in-out infinite}
@@ -62,30 +64,22 @@
 
   .about{padding:56px 0 112px}
 
-  .product{padding:96px 0 120px;border-top:1px solid var(--line)}
-  .product .grid{display:grid;grid-template-columns:1fr 400px;grid-template-areas:"text shot" "link shot";column-gap:72px;align-items:center}
+  .product{padding:104px 0 136px;border-top:1px solid var(--line)}
+  .product .grid{display:grid;grid-template-columns:1fr 340px;grid-template-areas:"text shot" "link shot";column-gap:72px;align-items:center}
   .gb-text{grid-area:text;align-self:end}.gb-shot{grid-area:shot}.gb-link{grid-area:link;align-self:start}
   .product h2{font-size:clamp(44px,6vw,72px);letter-spacing:-.035em;line-height:1}
   .product p.lead{max-width:470px}
   .product .textlink{display:inline-block;margin-top:28px;font-size:17px}
-  .shot{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 30px 90px -30px rgba(120,90,255,.35),0 0 0 1px rgba(255,255,255,.06)}
+  .phone{position:relative;width:300px;margin-left:auto;padding:9px;border-radius:50px;
+    background:linear-gradient(155deg,#4a4a58 0%,#1b1b24 14%,#0b0b12 48%,#15151e 84%,#3c3c48 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 0 0 3px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.7),0 50px 90px -40px rgba(0,0,0,.9),0 0 110px -24px rgba(124,77,255,.45)}
+  .phone::before,.phone::after{content:"";position:absolute;right:-2.5px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#1c1c25,#3a3a46)}
+  .phone::before{top:24%;height:64px}
+  .phone::after{top:38%;height:38px}
+  .screen{position:relative;overflow:hidden;border-radius:41px;background:#000;transform:translateZ(0)}
+  .screen img{display:block;width:100%;height:auto}
+  .island{position:absolute;top:9px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#050507;box-shadow:0 0 0 1.5px rgba(255,255,255,.07)}
 
-  .faq-sec{padding:0 0 96px}
-  .faq{margin-top:4px;border-top:1px solid var(--line);max-width:760px}
-  details{border-bottom:1px solid var(--line)}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:18px 4px 18px 0;font-size:clamp(18px,1.9vw,20px);font-weight:400;color:var(--ink)}
-  summary::-webkit-details-marker{display:none}
-  summary:focus-visible{outline-offset:2px}
-  summary i{position:relative;width:12px;height:12px;flex:none;opacity:.55;transition:opacity .2s}
-  summary i::before,summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .25s}
-  summary i::after{transform:rotate(90deg)}
-  details[open] summary i::after{transform:rotate(0)}
-  summary:hover i{opacity:1}
-  details p{padding:0 40px 24px 0;max-width:640px;font-size:17px;color:var(--body)}
-
-  .closing{text-align:center;padding:88px 0 96px;border-top:1px solid var(--line)}
-  .closing h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.03em;text-wrap:balance}
-  .closing .actions{margin-top:32px}
 
   footer{padding:26px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--body)}
   .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -97,7 +91,7 @@
   @media (max-width:860px){
     .product .grid{grid-template-columns:1fr;grid-template-areas:"text" "shot" "link";row-gap:36px}
     .product .textlink{margin-top:0}
-    .shot{max-width:420px}
+    .phone{margin:0 auto}
   }
   @media (max-width:640px){
     .wrap{padding:0 22px}
@@ -109,16 +103,16 @@
     .actions{gap:22px;margin-top:32px}
     .about{padding:40px 0 80px}
     .product{padding:72px 0 88px}
-    .shot{border-radius:22px}
-    .faq-sec{padding-bottom:72px}
-    details p{padding-right:0;font-size:16.5px}
-    .closing{padding:72px 0 80px}
+    .phone{width:262px;padding:8px;border-radius:44px}
+    .screen{border-radius:36px}
     .foot{flex-direction:column}
   }
   @media (max-width:350px){
     .wrap{padding:0 18px}
     h1{font-size:40px}
     .logo{width:140px;height:140px}
+    .phone{width:236px;border-radius:40px;padding:7px}
+    .screen{border-radius:33px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -133,6 +127,7 @@
 
 <main id="main">
   <header class="hero" id="top">
+    <canvas id="meteors" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="logo rv">
         <picture>
@@ -165,42 +160,19 @@
       </div>
       <div class="gb-link rv"><a class="textlink" href="https://gastabien.com">Visit GastaBien ↗</a></div>
       <div class="gb-shot rv">
-        <picture>
-          <source type="image/webp" srcset="assets/gastabien-demo-480.webp 480w, assets/gastabien-demo-960.webp 960w" sizes="(max-width:860px) min(420px, calc(100vw - 44px)), 400px">
-          <img class="shot" src="assets/gastabien-demo-480.webp" width="480" height="767" loading="lazy" decoding="async" alt="GastaBien Transacciones screen with demo data: four December 2026 expenses from Banreservas, Banco Popular, BHD and Qik.">
-        </picture>
+        <div class="phone">
+          <div class="screen">
+            <picture>
+              <source type="image/webp" srcset="assets/gastabien-inicio-400.webp 400w, assets/gastabien-inicio-800.webp 800w" sizes="(max-width:350px) 222px, (max-width:640px) 246px, 282px">
+              <img src="assets/gastabien-inicio-400.webp" width="400" height="778" loading="lazy" decoding="async" alt="GastaBien home screen">
+            </picture>
+            <span class="island" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="faq-sec" aria-labelledby="faq-title">
-    <div class="wrap rv">
-      <h2 class="label" id="faq-title">Working with us</h2>
-      <div class="faq">
-        <details>
-          <summary>What should I include in my first email?<i aria-hidden="true"></i></summary>
-          <p>Tell us who the product is for, what you want it to do and what you have so far. A few sentences are enough.</p>
-        </details>
-        <details>
-          <summary>Can I come to you with just an idea?<i aria-hidden="true"></i></summary>
-          <p>Yes. Start with the problem you want to solve. Sketches are welcome if you have them.</p>
-        </details>
-        <details>
-          <summary>How long does a project take?<i aria-hidden="true"></i></summary>
-          <p>Timing depends on what the first version needs to do. If you have a launch date in mind, include it in your email so we can discuss what fits.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing" id="contact" aria-labelledby="contact-title">
-    <div class="wrap rv">
-      <h2 id="contact-title">What are you <br class="mbr">working on?</h2>
-      <div class="actions">
-        <a class="btn" href="mailto:admin@versaluna.com?subject=Hello%20Versaluna">Get in touch</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -220,21 +192,84 @@
     els.forEach(function(el,i){if(el.closest('.hero'))el.style.transitionDelay=(i*100)+'ms';io.observe(el);});
   } else { els.forEach(function(el){el.classList.add('in');}); }
 
-  var cv=document.getElementById('stars'),ctx=cv.getContext('2d'),stars=[],w,h,raf;
+  /* Background starfield with a rare glint */
+  var cv=document.getElementById('stars'),ctx=cv.getContext('2d'),stars=[],w,h,raf,glint=null,nextGlint=0;
   function size(){
     var dpr=Math.min(devicePixelRatio||1,2); w=cv.clientWidth; h=cv.clientHeight;
     cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); stars=[];
     for(var i=0,n=Math.round(w*h/7000);i<n;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*.8+.2,a:Math.random()*.4+.12,s:Math.random()*.0012+.0003,p:Math.random()*6.28});
   }
+  function ray(x,y,dx,dy,len,wid,a){
+    var g=ctx.createLinearGradient(x,y,x+dx*len,y+dy*len);
+    g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(1,'rgba(205,190,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-dy*wid,y+dx*wid);ctx.lineTo(x+dx*len,y+dy*len);ctx.lineTo(x+dy*wid,y-dx*wid);ctx.closePath();ctx.fill();
+  }
+  function drawGlint(t){
+    if(!glint){ if(t>nextGlint&&stars.length){var s=stars[(Math.random()*stars.length)|0];glint={s:s,t0:t,d:1300+Math.random()*700};} return; }
+    var p=(t-glint.t0)/glint.d; if(p>=1){glint=null;nextGlint=t+4000+Math.random()*6000;return;}
+    var e=Math.pow(Math.sin(Math.PI*p),2),x=glint.s.x,y=glint.s.y;
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    var r=3+9*e,g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba(255,255,255,'+(.85*e).toFixed(3)+')');g.addColorStop(.35,'rgba(200,180,255,'+(.25*e).toFixed(3)+')');g.addColorStop(1,'rgba(160,130,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+    var L=3+13*e,a=(.9*e).toFixed(3);
+    ray(x,y,1,0,L,.9,a);ray(x,y,-1,0,L,.9,a);ray(x,y,0,1,L*.8,.9,a);ray(x,y,0,-1,L*.8,.9,a);
+    ctx.restore();
+  }
   function draw(t){
     ctx.clearRect(0,0,w,h);
     for(var i=0;i<stars.length;i++){var s=stars[i],a=reduce?s.a:s.a*(.6+.4*Math.sin(t*s.s+s.p));
       ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(225,220,255,'+a.toFixed(3)+')';ctx.fill();}
+    if(!reduce)drawGlint(t);
   }
   function loop(t){draw(t);raf=requestAnimationFrame(loop);}
-  size(); if(reduce)draw(0); else raf=requestAnimationFrame(loop);
-  var to; addEventListener('resize',function(){clearTimeout(to);to=setTimeout(function(){size();if(reduce)draw(0);},150);});
-  document.addEventListener('visibilitychange',function(){if(reduce)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(loop);});
+  size(); if(reduce)draw(0); else {nextGlint=performance.now()+2500;raf=requestAnimationFrame(loop);}
+
+  /* Shooting stars behind the logo, hero only */
+  var mc=document.getElementById('meteors'),mx=mc.getContext('2d'),mw,mh,mraf=0,meteors=[],nextM=0,heroOn=true,lastT=0;
+  var ANG=Math.PI*0.80, DX=Math.cos(ANG), DY=Math.sin(ANG); /* consistent diagonal, top right to bottom left */
+  function msize(){var dpr=Math.min(devicePixelRatio||1,2);mw=mc.clientWidth;mh=mc.clientHeight;mc.width=mw*dpr;mc.height=mh*dpr;mx.setTransform(dpr,0,0,dpr,0,0);}
+  function spawn(t){
+    var len=110+Math.random()*130, sp=.42+Math.random()*.3, life=900+Math.random()*700;
+    meteors.push({x:mw*(.25+Math.random()*.75),y:mh*(-.05+Math.random()*.5),len:len,sp:sp,t0:t,life:life,wid:.9+Math.random()*.5});
+    nextM=t+1400+Math.random()*3200;
+  }
+  function mdraw(t){
+    var dt=Math.min(t-lastT,50);lastT=t;
+    mx.clearRect(0,0,mw,mh);
+    if(t>nextM&&meteors.length<3)spawn(t);
+    mx.globalCompositeOperation='lighter';
+    for(var i=meteors.length-1;i>=0;i--){
+      var m=meteors[i],p=(t-m.t0)/m.life;
+      if(p>=1){meteors.splice(i,1);continue;}
+      m.x+=DX*m.sp*dt; m.y+=DY*m.sp*dt;
+      var fade=p<.18?p/.18:(p>.55?Math.max(0,(1-p)/.45):1), a=fade*.9, L=m.len*(.55+.45*Math.min(1,p*3));
+      var tx=m.x-DX*L, ty=m.y-DY*L, nx=-DY, ny=DX;
+      var g=mx.createLinearGradient(m.x,m.y,tx,ty);
+      g.addColorStop(0,'rgba(255,255,255,'+a.toFixed(3)+')');g.addColorStop(.25,'rgba(214,200,255,'+(a*.55).toFixed(3)+')');g.addColorStop(1,'rgba(140,120,255,0)');
+      mx.fillStyle=g;mx.beginPath();
+      mx.moveTo(m.x+nx*m.wid,m.y+ny*m.wid);mx.lineTo(tx,ty);mx.lineTo(m.x-nx*m.wid,m.y-ny*m.wid);mx.closePath();mx.fill();
+      var hg=mx.createRadialGradient(m.x,m.y,0,m.x,m.y,9);
+      hg.addColorStop(0,'rgba(255,255,255,'+(a*.8).toFixed(3)+')');hg.addColorStop(.4,'rgba(190,170,255,'+(a*.22).toFixed(3)+')');hg.addColorStop(1,'rgba(150,120,255,0)');
+      mx.fillStyle=hg;mx.beginPath();mx.arc(m.x,m.y,9,0,6.283);mx.fill();
+    }
+    mx.globalCompositeOperation='source-over';
+  }
+  function mloop(t){mdraw(t);mraf=requestAnimationFrame(mloop);}
+  function mstart(){if(!mraf&&heroOn&&!document.hidden){lastT=performance.now();mraf=requestAnimationFrame(mloop);}}
+  function mstop(){if(mraf){cancelAnimationFrame(mraf);mraf=0;}}
+  if(!reduce){
+    msize(); nextM=performance.now()+700+Math.random()*700;
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){heroOn=es[0].isIntersecting;heroOn?mstart():mstop();}).observe(document.getElementById('top'));}
+    mstart();
+  }
+
+  var to; addEventListener('resize',function(){clearTimeout(to);to=setTimeout(function(){size();if(reduce)draw(0);else msize();},150);});
+  document.addEventListener('visibilitychange',function(){
+    if(reduce)return;
+    if(document.hidden){cancelAnimationFrame(raf);mstop();}
+    else{raf=requestAnimationFrame(loop);mstart();}
+  });
 })();
 </script>
 </body>
