@@ -84,7 +84,6 @@
   footer{padding:26px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--body)}
   .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .foot a:hover{color:var(--ink)}
-  .em:empty::before{content:"admin [at] versaluna [dot] com"}
 
   .js .rv{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .js .rv.in{opacity:1;transform:none}
@@ -179,7 +178,7 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="yr">2026</span> Versaluna Creative Group, LLC · Based in Florida</span>
-    <a class="em" data-contact data-u="nimda" data-d="moc.anulasrev"></a>
+    <a class="em" data-contact data-u="nimda" data-d="moc.anulasrev">Get in touch</a>
   </div>
 </footer>
 
@@ -194,7 +193,6 @@
     var addr=rev(src.getAttribute('data-u'))+String.fromCharCode(64)+rev(src.getAttribute('data-d'));
     var href=rev('otliam')+':'+addr+'?subject=Hello%20Versaluna';
     document.querySelectorAll('[data-contact]').forEach(function(a){a.setAttribute('href',href);});
-    src.textContent=addr;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireContact);else wireContact();
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
