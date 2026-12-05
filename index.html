@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Versaluna Creative Group LLC — Software, Music & Media</title>
 <meta name="description" content="Versaluna Creative Group LLC is a Florida-based creative company building software, music, and media. Creators of GastaBien.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://versaluna.com/assets/logo-512.png">
 <style>
   :root{
     --bg:#0b1020; --bg2:#111830; --card:#151d38;
@@ -20,7 +24,8 @@
   header{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
   .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:15px}
-  .moon{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%, var(--moon2), var(--moon));box-shadow:0 0 18px rgba(242,193,78,.45);flex:none}
+  .brand picture{display:block;flex:none;line-height:0}
+  .logo{height:32px;width:auto;display:block}
   .nav .links a{color:var(--muted);margin-left:26px;font-size:14px;letter-spacing:.04em}
   .nav .links a:hover{color:var(--ink);text-decoration:none}
   .hero{padding:96px 0 72px;text-align:center;background:radial-gradient(720px 340px at 50% -60px, rgba(242,193,78,.13), transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -50,7 +55,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <div class="brand"><span class="moon"></span>VERSALUNA</div>
+    <div class="brand"><picture><source srcset="assets/logo.webp" type="image/webp"><img class="logo" src="assets/logo.png" alt="Versaluna logo" width="32" height="32"></picture>VERSALUNA</div>
     <nav class="links">
       <a href="#about">About</a>
       <a href="#work">What We Do</a>
